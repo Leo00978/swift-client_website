@@ -1473,6 +1473,7 @@
     var ADMIN_EMAIL = 'l.kunzmann@mail.de';
     var ADMIN_USER_IDS = ['ebd388f0-4945-4abf-b4e4-9e0fa34bf338'];
     var REQUIRE_APPROVAL = false;
+    var AUTH_ENABLED = false;
     var siteContent = document.getElementById('siteContent');
     var gateLoading = document.getElementById('gateLoading');
     var gateLoggedOut = document.getElementById('gateLoggedOut');
@@ -1514,6 +1515,12 @@
     }
 
     function renderSession(session){
+      if(!AUTH_ENABLED){
+        navSignin.hidden = true;
+        navUserMenu.hidden = true;
+        document.querySelectorAll('footer .js-signin').forEach(function(el){ el.parentNode.style.display = 'none'; });
+        return;
+      }
       currentSession = session;
       if(session && session.user){
         navSignin.hidden = true;
